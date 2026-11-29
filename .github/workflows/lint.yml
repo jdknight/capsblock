@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright jdknight
+
+name: Lint
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/lint.yml'
+      - 'scripts/**'
+      - 'src/**'
+      - '.esspdxtargets'
+      - 'CMakeLists.txt'
+      - '*.cmake'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/lint.yml'
+      - 'scripts/**'
+      - 'src/**'
+      - '.esspdxtargets'
+      - 'CMakeLists.txt'
+      - '*.cmake'
+  workflow_dispatch:
+
+jobs:
+  spdx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx install es-spdx-check
+      - run: es-spdx-check
