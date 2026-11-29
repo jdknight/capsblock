@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: BSD-2-Clause
 # Copyright jdknight
 
 cmake_minimum_required(VERSION 3.11)
