@@ -33,7 +33,9 @@ jobs:
         run: |
           cd output/staging
           sha256sum -b capsblock-portable.zip >SHA256SUMS
+          sha512sum -b capsblock-portable.zip >SHA512SUMS
           cat SHA256SUMS
+          cat SHA512SUMS
 
       - name: Store release artifacts
         uses: actions/upload-artifact@v7
@@ -41,6 +43,7 @@ jobs:
           name: release-artifacts
           path: |
             output/staging/SHA256SUMS
+            output/staging/SHA512SUMS
             output/staging/capsblock-portable.zip
 
   draft-release:
